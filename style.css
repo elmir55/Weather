@@ -1,0 +1,241 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #020617;
+  overflow: hidden;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: #2563eb;
+  border-radius: 50%;
+  filter: blur(140px);
+  top: -180px;
+  left: -150px;
+  opacity: 0.5;
+}
+
+body::after {
+  content: '';
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: #38bdf8;
+  border-radius: 50%;
+  filter: blur(140px);
+  bottom: -180px;
+  right: -150px;
+  opacity: 0.4;
+}
+
+.container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+}
+
+.weather-card {
+  width: 100%;
+  max-width: 430px;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(25px);
+  border-radius: 35px;
+  padding: 35px 28px;
+  text-align: center;
+  box-shadow:
+    0 0 40px rgba(37, 99, 235, 0.25),
+    0 0 100px rgba(56, 189, 248, 0.15);
+  transition: 0.4s ease;
+}
+
+.weather-card:hover {
+  transform: translateY(-8px) scale(1.01);
+}
+
+.weather-card h1 {
+  font-size: 2.5rem;
+  color: white;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #cbd5e1;
+  margin-bottom: 28px;
+  font-size: 0.95rem;
+}
+
+.search-box {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.search-box input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  font-size: 1rem;
+  transition: 0.3s ease;
+}
+
+.search-box input::placeholder {
+  color: #94a3b8;
+}
+
+.search-box input:focus {
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+}
+
+.search-box button {
+  width: 58px;
+  border: none;
+  border-radius: 18px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #2563eb, #38bdf8);
+  color: white;
+  font-size: 1.1rem;
+  transition: 0.3s ease;
+}
+
+.search-box button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 25px rgba(56, 189, 248, 0.5);
+}
+
+.weather-icon {
+  margin-bottom: 18px;
+}
+
+.weather-icon i {
+  font-size: 6rem;
+  color: #38bdf8;
+  text-shadow: 0 0 30px rgba(56, 189, 248, 0.7);
+  animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+#cityName {
+  color: white;
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+#temperature {
+  font-size: 4.5rem;
+  color: white;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+#description {
+  color: #cbd5e1;
+  text-transform: capitalize;
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.detail-box {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 22px;
+  padding: 22px 15px;
+  transition: 0.3s ease;
+}
+
+.detail-box:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-5px);
+}
+
+.detail-box i {
+  font-size: 1.6rem;
+  color: #38bdf8;
+  margin-bottom: 12px;
+}
+
+.detail-box span {
+  display: block;
+  color: white;
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.detail-box p {
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+.error-message {
+  display: none;
+  margin-top: 20px;
+  color: #f87171;
+  font-weight: 500;
+}
+
+@media (max-width: 500px) {
+  .weather-card {
+    padding: 28px 20px;
+  }
+
+  .weather-card h1 {
+    font-size: 2rem;
+  }
+
+  #temperature {
+    font-size: 3.5rem;
+  }
+
+  .weather-icon i {
+    font-size: 5rem;
+  }
+
+  .details {
+    grid-template-columns: 1fr;
+  }
+}

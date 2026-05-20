@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+  <title>Weather App</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+</head>
+<body>
+  <div class="background-glow glow1"></div>
+  <div class="background-glow glow2"></div>
+
+  <div class="container">
+    <div class="weather-card">
+      <h1>Weather App</h1>
+      <p class="subtitle">Beautiful Weather Forecast</p>
+
+      <form class="search-box" id="weatherForm">
+        <input
+          type="text"
+          id="cityInput"
+          placeholder="Enter city name..."
+          required
+        />
+        <button type="submit">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </form>
+
+      <div class="weather-info" id="weatherInfo">
+        <div class="weather-icon">
+          <i class="fa-solid fa-cloud"></i>
+        </div>
+
+        <h2 id="cityName">Bishkek</h2>
+        <h3 id="temperature">22°C</h3>
+        <p id="description">Clear Sky</p>
+
+        <div class="details">
+          <div class="detail-box">
+            <i class="fa-solid fa-droplet"></i>
+            <span id="humidity">65%</span>
+            <p>Humidity</p>
+          </div>
+
+          <div class="detail-box">
+            <i class="fa-solid fa-wind"></i>
+            <span id="wind">12 km/h</span>
+            <p>Wind</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="error-message" id="errorMessage">
+        City not found.
+      </div>
+    </div>
+  </div>
+
+  <script src="/script.js"></script>
+</body>
+</html>
